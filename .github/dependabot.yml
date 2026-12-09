@@ -1,0 +1,10 @@
+version: 2
+updates:
+  # Mantiene al día las acciones de GitHub usadas en los workflows.
+  # Cuando se defina el stack, agregar aquí npm, pip o gomod.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci

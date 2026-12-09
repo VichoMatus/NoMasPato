@@ -1,0 +1,99 @@
+# ============================================================
+# NoMasPato — archivos que NUNCA se suben al repo
+# ============================================================
+
+# --- Variables de entorno y secretos ---
+# Ningún archivo .env se sube, sin excepciones.
+.env
+.env.*
+*.env
+.envrc
+secrets/
+*.secret
+*.secrets
+
+# Claves, certificados y credenciales
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+credentials*.json
+service-account*.json
+*-credentials.json
+*.gpg
+
+# --- Datos financieros reales ---
+# Cartolas, estados de cuenta y exportaciones de bancos con datos reales.
+# Para pruebas, usar solo datos inventados.
+cartolas/
+datos-privados/
+*cartola*.pdf
+*cartola*.xlsx
+*cartola*.xls
+*cartola*.csv
+*estado-de-cuenta*
+*estado_de_cuenta*
+
+# Bases de datos locales y respaldos
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.sql.gz
+*.bak
+backups/
+
+# --- Dependencias ---
+node_modules/
+.pnpm-store/
+bower_components/
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+
+# --- Builds y caché ---
+dist/
+build/
+out/
+.next/
+.nuxt/
+.vercel/
+.turbo/
+.cache/
+.parcel-cache/
+coverage/
+*.tsbuildinfo
+.eslintcache
+
+# --- Logs ---
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Sistema operativo ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+
+# --- Editores ---
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+
+# --- Herramientas de IA y locales ---
+.claude/settings.local.json
+*.local

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Tareas del equipo
+    url: https://linear.app
+    about: Las tareas del equipo se manejan en Linear. Usa los issues solo para reportar errores o proponer ideas.

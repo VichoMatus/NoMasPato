@@ -1,0 +1,36 @@
+name: Reportar un error
+description: Algo no funciona como debería
+title: "fix: "
+labels: [error]
+body:
+  - type: markdown
+    attributes:
+      value: "No pegues datos financieros reales, claves ni capturas con números de cuenta."
+  - type: textarea
+    id: que-paso
+    attributes:
+      label: Qué pasó
+      description: Describe el error.
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Cómo reproducirlo
+      placeholder: |
+        1. Ir a…
+        2. Hacer clic en…
+        3. Ver el error
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Qué esperabas que pasara
+    validations:
+      required: true
+  - type: input
+    id: dispositivo
+    attributes:
+      label: Dispositivo y navegador
+      placeholder: "Ej: Windows 11, Chrome"

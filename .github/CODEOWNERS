@@ -1,0 +1,9 @@
+# Revisores automáticos.
+# GitHub pide revisión a estas personas cuando un PR toca los archivos indicados.
+
+# Todo el repo
+*                 @VichoMatus
+
+# Configuración del repo y workflows: cambios sensibles
+/.github/         @VichoMatus
+/.gitignore       @VichoMatus
