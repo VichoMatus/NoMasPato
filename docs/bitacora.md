@@ -42,6 +42,7 @@ Registro de lo que se ha hecho en el proyecto, para que cualquiera (persona o ag
 **Decisiones y por qué**
 - `AGENTS.md` es la fuente única para agentes y `CLAUDE.md` lo importa, para no mantener dos copias.
 - Los documentos nuevos enlazan a `CONTRIBUTING.md` en vez de repetir sus reglas, para que no se contradigan con el tiempo.
+- Los agentes no hacen push ni abren PR por su cuenta: al terminar resumen qué archivos agregaron o cambiaron y por qué, y esperan la autorización del humano. Así el humano revisa antes de que algo salga del equipo local.
 
 **Pendiente**
 - Definir el stack y registrarlo en `docs/decisiones/`; después, agregar a `AGENTS.md` los comandos para instalar, probar y correr la app.

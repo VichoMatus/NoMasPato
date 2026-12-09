@@ -25,13 +25,18 @@ Etapa actual: solo documentación y configuración del repo. **No hay stack defi
 
 - Los secretos (API key de Gemini, tokens, contraseñas) viven solo en variables de entorno. Nunca los escribas en código, commits, logs, PRs ni bitácora; en ejemplos usa marcadores como `GEMINI_API_KEY=tu-clave-aqui`.
 - Mantén los datos financieros reales (cartolas, números de cuenta o de tarjeta, RUT) fuera del repo y fuera de los prompts. Si el humano te los entrega, pide una versión inventada.
-- Todo entra por PR hacia `main`. Sin force push, sin push directo y sin reescribir historial publicado.
+- Haz `git push` y abre PR solo cuando el humano lo autorice explícitamente para esa tarea; un "sí" anterior no cuenta para la siguiente. Todo entra por PR hacia `main`, sin force push y sin reescribir historial publicado.
 - Si detectas un posible secreto filtrado: detente, avisa al humano indicando dónde está y pídele que lo revoque en el servicio que lo emitió. No intentes borrarlo del historial por tu cuenta.
 
 ## Al terminar
 
+1. Haz commit en tu rama local, sin push.
+2. Dile al humano qué archivos agregaste o cambiaste y por qué (uno por línea), y pregúntale si quiere revisar o ajustar algo, o si autoriza el push y el PR.
+3. Solo con su autorización, haz push y abre el PR.
+
 La tarea está lista cuando se cumple todo esto:
 
+- [ ] El humano revisó el resumen y autorizó el push y el PR.
 - [ ] El PR tiene título `tipo: descripción` (tipos en [CONTRIBUTING.md](CONTRIBUTING.md#3-títulos-de-pr-y-commits)) y la plantilla completa.
 - [ ] Los checks del PR están en verde.
 - [ ] Hay una entrada nueva al inicio de [docs/bitacora.md](docs/bitacora.md), con el formato que indica ese archivo.
