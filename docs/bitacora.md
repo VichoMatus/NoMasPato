@@ -38,7 +38,7 @@ Registro de lo que se ha hecho en el proyecto, para que cualquiera (persona o ag
 - Se agregó el registro [0003](decisiones/0003-microservicios-con-gateway.md): un API Gateway y cuatro servicios (Identidad, Finanzas, Recurrentes y avisos, IA), cortados por dueño de los datos.
 - Se agregó el registro [0004](decisiones/0004-stack.md): Go en el gateway y los servicios, Next.js en el frontend, PostgreSQL, Redis con asynq, Gemini y login solo con Google.
 - Se sumaron ambos registros a los índices de `docs/` y `docs/decisiones/`.
-- En `AGENTS.md`, los agentes ahora piden autorización al humano antes de cada commit, y aparte antes del push y el PR. Solo vale la autorización que el humano escribe en la conversación.
+- En `AGENTS.md`: los agentes piden autorización antes de cada commit, y aparte antes del push y el PR (solo vale la que el humano escribe en la conversación); siguen el principio KISS, con el menor código que resuelva la tarea; y usan la skill `ponytail` si su entorno la tiene.
 
 **Decisiones y por qué**
 - Microservicios en vez del monolito modular del documento de requisitos, porque el equipo ya trabajó así y quiere practicarlo. Cuentas, movimientos y deudas quedan en el mismo servicio (Finanzas) para que un gasto compartido siga siendo una sola transacción.

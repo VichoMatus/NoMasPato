@@ -16,6 +16,8 @@ Etapa actual: solo documentación y configuración del repo. **No hay stack defi
 ## Mientras trabajas
 
 - Cambia solo lo que pide la tarea. Si ves otra cosa que arreglar, anótala en "Pendiente" de tu entrada de bitácora.
+- Sigue el principio KISS (*Keep It Simple*): escribe el menor código que resuelva la tarea completa. No agregues abstracciones, capas, opciones de configuración ni dependencias "por si acaso"; si la biblioteca estándar o una solución más corta alcanza, usa esa.
+- Si tu entorno tiene la skill `ponytail`, úsala desde que empiezas cada tarea de código.
 - Usa siempre datos de prueba inventados (montos, comercios, bancos y nombres ficticios).
 - Ante una duda de producto (cómo se calcula algo, qué ve el usuario), pregunta al humano en vez de suponer.
 - Toca `.github/`, `.gitignore` o `AGENTS.md` solo si la tarea lo pide explícitamente.
