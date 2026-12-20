@@ -20,6 +20,8 @@ Un cambio sin alternativas reales va solo en la [bitácora](../bitacora.md).
 | --- | --- | --- |
 | [0001](0001-tareas-en-linear.md) | Tareas en Linear conectado a GitHub | Aceptada |
 | [0002](0002-flujo-pr-y-squash.md) | `main` protegida, todo por PR y merge squash | Aceptada |
+| [0003](0003-microservicios-con-gateway.md) | Microservicios detrás de un API Gateway | Propuesta |
+| [0004](0004-stack.md) | Stack: Go en los servicios y React + Vite en el frontend | Propuesta |
 
 ## Plantilla
 
