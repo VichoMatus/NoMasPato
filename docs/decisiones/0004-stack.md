@@ -1,4 +1,4 @@
-# 0004 — Stack: Go en los servicios y Next.js en el frontend
+# 0004 — Stack: Go en los servicios y React + Vite en el frontend
 
 - **Fecha:** 2026-12-18
 - **Estado:** Propuesta
@@ -13,18 +13,26 @@ El login es **solo con Google**: no habrá registro con correo y contraseña, as
 
 ## Opciones consideradas
 
-1. **TypeScript en todo (NestJS + React):** un solo lenguaje y tipos compartidos, pero cada servicio de Node usa 100 MB de RAM o más en reposo.
-2. **Go en los servicios y Next.js en el frontend:** cada servicio es un binario de unos 15-20 MB que usa del orden de 10-30 MB de RAM, y el equipo ya conoce ambos. A cambio, hay dos lenguajes y los tipos se comparten mediante un contrato OpenAPI.
-3. **Python (FastAPI) en los servicios:** buen soporte para IA, pero consume más memoria que Go y sumaría un lenguaje que el equipo no ha usado en este tipo de proyecto.
+Para los servicios:
+
+1. **TypeScript (NestJS):** un solo lenguaje con el frontend y tipos compartidos, pero cada servicio de Node usa 100 MB de RAM o más en reposo.
+2. **Go:** cada servicio es un binario de unos 15-20 MB que usa del orden de 10-30 MB de RAM, y el equipo ya lo conoce. A cambio, hay dos lenguajes en el repo y los tipos se comparten mediante un contrato OpenAPI.
+3. **Python (FastAPI):** buen soporte para IA, pero consume más memoria que Go y sumaría un lenguaje que el equipo no ha usado en este tipo de proyecto.
+
+Para el frontend:
+
+1. **Next.js:** el equipo ya lo usó, pero su fuerte es el servidor propio (renderizado en servidor, rutas de API), y aquí toda la lógica vive en los servicios Go. Sería un servidor más que alojar sin que aporte.
+2. **Astro:** muy rápido para sitios de contenido, porque envía HTML sin JavaScript y solo hidrata "islas" interactivas. Esta app es casi entera interactiva y va detrás del login, así que casi todo terminaría siendo una isla, y compartir estado entre islas (saldo, plata libre, movimientos) obliga a sumar otra librería.
+3. **React + Vite:** un sitio estático que habla con el gateway. Es lo más simple de construir y de alojar, y React es el mismo que el equipo usó con Next.
 
 ## Decisión
 
-Se elige la opción 2.
+Se elige **Go** para el gateway y los servicios, y **React + Vite** para el frontend.
 
 | Pieza | Elección |
 | --- | --- |
 | Repositorio | Un solo repo: `services/` con un módulo Go por servicio (unidos con `go.work`) y `web/` para el frontend. |
-| Frontend | Next.js con TypeScript y Tailwind. Solo interfaz: la lógica de negocio vive en los servicios y el frontend habla únicamente con el gateway. |
+| Frontend | React + Vite con TypeScript y Tailwind, compilado como sitio estático. Solo interfaz: la lógica de negocio vive en los servicios y el frontend habla únicamente con el gateway. |
 | HTTP en Go | `net/http` de la biblioteca estándar con `chi` para rutas y middlewares. |
 | Contrato | Una especificación OpenAPI por servicio. `oapi-codegen` genera el código Go y `openapi-typescript` los tipos del frontend. |
 | Base de datos | PostgreSQL, un esquema por servicio, con el driver `pgx`. |
@@ -42,7 +50,7 @@ Se elige la opción 2.
 
 ## Consecuencias
 
-- **Hosting, pendiente de confirmar:** la dirección es el frontend en Vercel y el backend en una máquina virtual con Docker Compose (capa gratuita de Oracle Cloud o créditos del GitHub Student Developer Pack). Hay que revisar precios y límites vigentes antes de crear las cuentas.
+- **Hosting, pendiente de confirmar:** la dirección es el frontend como sitio estático en Cloudflare Pages o Vercel, y el backend en una máquina virtual con Docker Compose (capa gratuita de Oracle Cloud o créditos del GitHub Student Developer Pack). Hay que revisar precios y límites vigentes antes de crear las cuentas.
 - Identidad tiene más código propio que con una librería de login completa, pero al ser solo Google es acotado: no se guardan contraseñas ni hay recuperación por correo.
 - RF-01 y RF-04 del documento de requisitos dejan de aplicar; el documento queda desactualizado en ese punto hasta su próxima versión.
 - Si cambia un contrato OpenAPI, hay que regenerar el código Go y los tipos del frontend en el mismo PR.

@@ -36,18 +36,19 @@ Registro de lo que se ha hecho en el proyecto, para que cualquiera (persona o ag
 
 **Qué se hizo**
 - Se agregó el registro [0003](decisiones/0003-microservicios-con-gateway.md): un API Gateway y cuatro servicios (Identidad, Finanzas, Recurrentes y avisos, IA), cortados por dueño de los datos.
-- Se agregó el registro [0004](decisiones/0004-stack.md): Go en el gateway y los servicios, Next.js en el frontend, PostgreSQL, Redis con asynq, Gemini y login solo con Google.
+- Se agregó el registro [0004](decisiones/0004-stack.md): Go en el gateway y los servicios, React + Vite en el frontend, PostgreSQL, Redis con asynq, Gemini y login solo con Google.
 - Se sumaron ambos registros a los índices de `docs/` y `docs/decisiones/`.
 - En `AGENTS.md`: los agentes piden autorización antes de cada commit, y aparte antes del push y el PR (solo vale la que el humano escribe en la conversación); siguen el principio KISS, con el menor código que resuelva la tarea; y usan la skill `ponytail` si su entorno la tiene.
 
 **Decisiones y por qué**
 - Microservicios en vez del monolito modular del documento de requisitos, porque el equipo ya trabajó así y quiere practicarlo. Cuentas, movimientos y deudas quedan en el mismo servicio (Finanzas) para que un gasto compartido siga siendo una sola transacción.
-- Go por el bajo consumo de memoria de cada servicio, que importa al correr varios en un hosting barato, y porque el equipo ya lo conoce, igual que Next.js.
+- Go por el bajo consumo de memoria de cada servicio, que importa al correr varios en un hosting barato, y porque el equipo ya lo conoce.
+- React + Vite en vez de Next.js o Astro: el frontend es un sitio estático que solo habla con el gateway, así que el servidor de Next no aporta, y Astro está pensado para sitios de contenido, no para una app interactiva detrás del login.
 - Login solo con Google: RF-01 y RF-04 del documento de requisitos salen del alcance.
 - Ambos registros quedan en estado "Propuesta" hasta que el equipo los apruebe.
 
 **Pendiente**
-- Confirmar el hosting revisando precios y límites vigentes (dirección: Vercel para el frontend y una máquina virtual con Docker Compose para el backend).
+- Confirmar el hosting revisando precios y límites vigentes (dirección: Cloudflare Pages o Vercel para el frontend y una máquina virtual con Docker Compose para el backend).
 - Actualizar el documento de requisitos: sección 5 (arquitectura) y RF-01 y RF-04 (login con correo).
 - Cerrar NOM-1, que es la tarea de bienvenida de Linear y no pertenece al proyecto.
 - NOM-2 pedía el archivo `0003-stack.md`; el stack quedó en `0004-stack.md` porque la arquitectura se registró aparte.
